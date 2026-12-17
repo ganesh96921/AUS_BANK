@@ -1,0 +1,38 @@
+# AUS BANK — Spring Boot backend service
+# Install to: /etc/systemd/system/aus-bank-backend.service
+#
+# Runs the packaged jar as an unprivileged user. Database credentials and the
+# JWT secret live in /etc/aus-bank/backend.env (mode 600), never in this file.
+
+[Unit]
+Description=AUS BANK Spring Boot backend
+Documentation=https://github.com/ganesh96921/AUS-BANK
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ausbank
+Group=ausbank
+WorkingDirectory=/opt/aus-bank
+EnvironmentFile=/etc/aus-bank/backend.env
+
+# The app reads $PORT (see application.yml); 8088 keeps Apache's proxy target stable.
+Environment=PORT=8088
+# Modest heap so the JVM fits alongside PostgreSQL on a 1 GB instance.
+ExecStart=/usr/bin/java -Xms192m -Xmx384m -XX:MaxMetaspaceSize=192m -jar /opt/aus-bank/aus-bank-backend-1.0.0.jar
+
+Restart=on-failure
+RestartSec=10
+SuccessExitStatus=143
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=aus-bank-backend
+
+# Basic hardening.
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

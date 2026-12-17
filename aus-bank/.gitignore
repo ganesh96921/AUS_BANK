@@ -1,0 +1,32 @@
+# Installed dependencies
+node_modules/
+target/
+
+# Build output
+dist/
+build/
+*.class
+
+# Logs
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# Editors / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Environment
+.env.local
+.env.*.local
+
+# Maven wrapper jar is kept; ignore IDE metadata only
+.mvn/wrapper/maven-wrapper.jar
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example

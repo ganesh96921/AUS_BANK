@@ -1,0 +1,15 @@
+aus-bank/.git/
+**/node_modules/
+**/target/
+**/dist/
+**/build/
+**/.env
+**/.env.*
+!**/.env.example
+*.log
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
+aus-bank/git-metadata-backup/
+aus-bank-deploy/

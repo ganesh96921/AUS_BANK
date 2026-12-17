@@ -1,0 +1,43 @@
+﻿html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Soft brand gradient used on authentication / hero surfaces. */
+.aus-brand-gradient {
+  background: radial-gradient(1200px 600px at 10% 0%, #17406b 0%, rgba(23, 64, 107, 0) 55%),
+    radial-gradient(900px 500px at 100% 100%, #1e6fe8 0%, rgba(30, 111, 232, 0) 50%),
+    linear-gradient(135deg, #071e36 0%, #0b2a4a 60%, #12406e 100%);
+}
+
+.aus-card-gradient {
+  background: linear-gradient(135deg, #0b2a4a 0%, #17406b 55%, #1e6fe8 130%);
+}
+
+/* Fade-in used when a page mounts. */
+@keyframes ausFadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.aus-fade-in {
+  animation: ausFadeInUp 0.35s ease both;
+}
